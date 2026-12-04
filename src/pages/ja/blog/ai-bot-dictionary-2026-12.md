@@ -66,7 +66,7 @@ PerplexityのIPリストは、www.perplexity.com から www.perplexity.ai へ転
 
 ## AIボットの確認を、無料で始める
 
-- **WordPressのサイト**：[EdgeShaping Lite](https://wordpress.org/plugins/edgeshaping-lite/)（無料）を入れると、この辞書をもとに、どのAIボットがどのページを取りに来ているかを確認できます。
+- **WordPressのサイト**：[EdgeShaping Lite](https://ja.wordpress.org/plugins/edgeshaping-lite/)（無料）を入れると、この辞書をもとに、どのAIボットがどのページを取りに来ているかを確認できます。
 - **CDNやサーバーのログで継続して見たい、分析を任せたい**：EdgeShaping PROの導入や月次の分析を承っています。[mare interno](https://mareinterno.com/)からご相談ください。
 
 辞書は毎月更新します。
