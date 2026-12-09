@@ -1,0 +1,65 @@
+---
+import Base from './Base.astro';
+const { frontmatter } = Astro.props;
+const lang = (frontmatter.lang ?? 'ja') as 'en' | 'ja';
+const eyebrow = frontmatter.eyebrow ?? 'Guide';
+const updated = new Date(frontmatter.updated ?? frontmatter.date).toISOString().slice(0, 10);
+const updatedLabel = lang === 'ja' ? `最終更新日：${updated}` : `Last updated: ${updated}`;
+const cta = lang === 'ja'
+  ? {
+      title: 'AIボットの観測を、無料で始める',
+      body: 'EdgeShaping Liteは、WordPress.orgから無料でインストールできます。有効化した瞬間から観測が始まります。',
+      main: 'WordPress.orgで入手',
+      mainHref: 'https://ja.wordpress.org/plugins/edgeshaping-lite/',
+      sub: '有償版との比較を見る',
+      subHref: '/ja/editions'
+    }
+  : {
+      title: 'Start observing AI bots — free',
+      body: 'EdgeShaping Lite installs free from WordPress.org. Observation starts the moment you activate it.',
+      main: 'Get it on WordPress.org',
+      mainHref: 'https://wordpress.org/plugins/edgeshaping-lite/',
+      sub: 'Compare with the paid edition',
+      subHref: '/editions'
+    };
+---
+<Base
+  title={`${frontmatter.title} — EdgeShaping`}
+  description={frontmatter.description}
+  lang={lang}
+  path={frontmatter.path}
+  altPath={frontmatter.altPath}
+>
+  <section class="deep" style="padding: 150px 0 70px;">
+    <div class="wrap article">
+      <span class="eyebrow" style="color: var(--ai);">{eyebrow}</span>
+      <h1 style="color: var(--foam); font-size: clamp(26px, 4vw, 40px); margin-top: 14px;">{frontmatter.title}</h1>
+      <div class="article-meta" style="color: #9fb0c4; margin-bottom: 0;">{updatedLabel}</div>
+    </div>
+  </section>
+  <section class="shallow" style="padding-top: 64px;">
+    <div class="wrap article">
+      <slot />
+      <aside class="article-cta">
+        <h2>{cta.title}</h2>
+        <p>{cta.body}</p>
+        <div class="cta-btns">
+          <a class="btn btn-ai" href={cta.mainHref} rel="noopener" data-track="lite_click" data-placement="page_cta">{cta.main}</a>
+          <a class="btn btn-ghost" href={cta.subHref}>{cta.sub}</a>
+        </div>
+      </aside>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .article-cta {
+    margin-top: 64px;
+    padding: 32px 30px;
+    background: #e9f7f4;
+    border: 1px solid rgba(14, 147, 132, 0.25);
+  }
+  .article-cta h2 { font-size: 22px; margin: 0 0 10px; }
+  .article-cta p { color: var(--ink-soft); margin-bottom: 22px; }
+  .cta-btns { display: flex; gap: 14px; flex-wrap: wrap; }
+</style>

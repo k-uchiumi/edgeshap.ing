@@ -6,28 +6,53 @@ const nav = lang === 'ja'
   ? [
       { href: `${p}/how-it-works`, label: '仕組み' },
       { href: `${p}/editions`, label: 'エディション' },
+      { href: `${p}/ai-bots`, label: 'AIボット' },
       { href: `${p}/blog`, label: 'ブログ' },
       { href: `${p}/about`, label: '会社情報' }
     ]
   : [
       { href: `/how-it-works`, label: 'How it works' },
       { href: `/editions`, label: 'Editions' },
+      { href: `/ai-bots`, label: 'AI Bots' },
       { href: `/blog`, label: 'Blog' },
       { href: `/about`, label: 'About' }
     ];
 const switchHref = altPath ?? (lang === 'ja' ? '/' : '/ja');
 const switchLabel = lang === 'ja' ? 'EN' : '日本語';
 const home = lang === 'ja' ? '/ja' : '/';
+const menuLabel = lang === 'ja' ? 'メニュー' : 'Menu';
 ---
 <header class="site-head">
   <div class="wrap bar">
     <a class="logo" href={home}>Edge<span>Shaping</span></a>
-    <nav>
-      {nav.map((n) => <a href={n.href}>{n.label}</a>)}
+    <div class="right">
+      <nav id="site-nav" class="site-nav">
+        {nav.map((n) => <a href={n.href}>{n.label}</a>)}
+      </nav>
       <a class="lang" href={switchHref} rel="alternate">{switchLabel}</a>
-    </nav>
+      <button class="menu-btn" type="button" aria-controls="site-nav" aria-expanded="false" aria-label={menuLabel}>
+        <span></span><span></span><span></span>
+      </button>
+    </div>
   </div>
 </header>
+<script>
+  const btn = document.querySelector<HTMLButtonElement>('.site-head .menu-btn');
+  const nav = document.getElementById('site-nav');
+  if (btn && nav) {
+    const setOpen = (open: boolean) => {
+      nav.classList.toggle('open', open);
+      btn.setAttribute('aria-expanded', String(open));
+    };
+    btn.addEventListener('click', () => setOpen(!nav.classList.contains('open')));
+    nav.addEventListener('click', (e) => {
+      if ((e.target as HTMLElement).closest('a')) setOpen(false);
+    });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') setOpen(false);
+    });
+  }
+</script>
 <style>
   .site-head {
     position: absolute; inset: 0 0 auto 0; z-index: 10;
@@ -39,15 +64,35 @@ const home = lang === 'ja' ? '/ja' : '/';
     text-decoration: none; letter-spacing: 0.02em; color: var(--ink);
   }
   .logo span { color: var(--ai); }
-  nav { display: flex; gap: 26px; align-items: center; }
-  nav a {
+  .right { display: flex; gap: 26px; align-items: center; }
+  .site-nav { display: flex; gap: 26px; align-items: center; }
+  .site-nav a, .lang {
     font-family: var(--mono); font-size: 13px; letter-spacing: 0.05em;
     text-decoration: none; color: var(--ink-soft); transition: color 0.2s;
   }
-  nav a:hover { color: var(--ai); }
-  .lang { border: 1px solid var(--line-light); padding: 6px 12px; color: var(--ink); }
+  .site-nav a:hover, .lang:hover { color: var(--ai); }
+  .lang { border: 1px solid var(--line-light); padding: 6px 12px; color: var(--ink); white-space: nowrap; }
+  .menu-btn {
+    display: none;
+    width: 40px; height: 36px; padding: 0 9px;
+    background: transparent; border: 1px solid var(--line-light); cursor: pointer;
+    flex-direction: column; justify-content: center; gap: 5px;
+  }
+  .menu-btn span { display: block; height: 2px; background: var(--ink); transition: transform 0.2s, opacity 0.2s; }
+  .menu-btn[aria-expanded='true'] span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+  .menu-btn[aria-expanded='true'] span:nth-child(2) { opacity: 0; }
+  .menu-btn[aria-expanded='true'] span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
   @media (max-width: 720px) {
-    nav { gap: 14px; }
-    nav a { font-size: 12px; }
+    .right { gap: 12px; }
+    .menu-btn { display: flex; }
+    .site-nav {
+      display: none;
+      position: absolute; top: 100%; left: 0; right: 0;
+      flex-direction: column; align-items: stretch; gap: 0;
+      background: #fff; border-bottom: 1px solid var(--line-light);
+      box-shadow: 0 8px 20px rgba(22, 32, 46, 0.08);
+    }
+    .site-nav.open { display: flex; }
+    .site-nav a { font-size: 14px; padding: 14px 24px; border-top: 1px solid var(--line-light); color: var(--ink); }
   }
 </style>
